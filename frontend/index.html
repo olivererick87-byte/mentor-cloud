@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mentor Cloud · Erick Oliveira Santos</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="Mentor Cloud" />
+        <div>
+          <h1>Mentor Cloud</h1>
+          <p>Cloud Support · AWS</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="active" data-view="chat"><span class="dot"></span> Conversa</button>
+        <button data-view="plan">Plano 12 semanas</button>
+        <button data-view="progress">Progresso</button>
+        <button data-view="labs">Laboratórios</button>
+      </nav>
+      <div class="side-card">
+        <h3>Comandos</h3>
+        <ul>
+          <li>Planejar minha semana</li>
+          <li>Aula sobre [tema]</li>
+          <li>Laboratório de [tema]</li>
+          <li>Me dê um incidente</li>
+          <li>Simular entrevista</li>
+          <li>Revisar meu currículo</li>
+          <li>Revisar meu projeto</li>
+          <li>Status</li>
+        </ul>
+      </div>
+      <div class="side-card">
+        <h3>Segurança</h3>
+        <p>Nunca cole access key, senha ou .pem. Token do GitHub só em Configurações, com permissão <em>gist</em>.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="who">
+          <strong>Erick Oliveira Santos</strong>
+          <span>Mentor para retorno ao mercado · FATEC GTI · dez/2026</span>
+        </div>
+        <div class="pills">
+          <span class="pill" id="pill-week">Plano não iniciado</span>
+          <span class="pill" id="pill-mode">Aguardando diagnóstico</span>
+          <span class="pill" id="pill-llm">Só neste navegador</span>
+          <button class="pill" id="btn-settings">Configurações</button>
+        </div>
+      </header>
+
+      <div class="tabs" id="mobile-tabs">
+        <button class="active" data-view="chat">Conversa</button>
+        <button data-view="plan">Plano</button>
+        <button data-view="progress">Progresso</button>
+        <button data-view="labs">Labs</button>
+      </div>
+      <div class="views">
+        <section class="view active" data-view="chat">
+          <div class="chat" id="chat"></div>
+          <div class="typing" id="typing">Mentor está montando a próxima jogada…</div>
+          <div class="composer-wrap">
+            <div class="chips">
+              <button class="chip" data-cmd="Status">Status</button>
+              <button class="chip" data-cmd="Planejar minha semana">Planejar semana</button>
+              <button class="chip" data-cmd="Aula sobre linux">Aula Linux</button>
+              <button class="chip" data-cmd="Laboratório de git">Lab Git</button>
+              <button class="chip" data-cmd="Me dê um incidente">Incidente</button>
+              <button class="chip" data-cmd="Simular entrevista">Entrevista</button>
+            </div>
+            <div class="composer">
+              <textarea id="input" rows="1" placeholder="Escreva aqui — comando, dúvida ou evidência do lab. Shift+Enter para quebra de linha."></textarea>
+              <button class="send" id="send">Enviar</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" data-view="plan">
+          <div class="panel">
+            <h2>Plano de 12 semanas</h2>
+            <p class="lead">11–15 horas por semana. ~30% teoria, ~70% prática. Ajustado pelo diagnóstico, não pelo cargo anterior.</p>
+            <div id="plan-list"></div>
+          </div>
+        </section>
+
+        <section class="view" data-view="progress">
+          <div class="panel">
+            <h2>Progresso</h2>
+            <p class="lead">Dominado só com explicação + evidência. Ler não conta.</p>
+            <div id="topic-list"></div>
+          </div>
+        </section>
+
+        <section class="view" data-view="labs">
+          <div class="panel">
+            <h2>Laboratórios</h2>
+            <p class="lead">Todos com objetivo, arquitetura, validação, falha simulada, limpeza e custo. Confirme a documentação oficial do dia antes de criar recurso.</p>
+            <div id="lab-list"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <aside class="aside">
+      <h2>Estado do aluno</h2>
+      <div class="stat"><span>Semana</span><strong id="stat-week">—</strong></div>
+      <div class="stat"><span>Diagnóstico</span><strong id="stat-diag">—</strong></div>
+      <div class="stat"><span>Sessões</span><strong id="stat-sessions">0</strong></div>
+      <div class="stat"><span>Último tema</span><strong id="stat-last">—</strong></div>
+      <h2 style="margin-top:22px">Scores</h2>
+      <div id="score-box" class="muted">Aparecem após o diagnóstico.</div>
+      <h2 style="margin-top:22px">Trilha AWS</h2>
+      <div class="kb">
+        <span>IAM</span><span>VPC</span><span>EC2</span><span>S3</span>
+        <span>Lambda</span><span>API GW</span><span>SQS</span><span>CloudWatch</span>
+      </div>
+    </aside>
+  </div>
+
+  <div class="modal-back" id="settings">
+    <div class="modal">
+      <h2>Configurações</h2>
+      <p class="note">O mentor roda no navegador. Para o desktop e o notebook terem o <strong>mesmo progresso</strong>, cole um Personal Access Token do GitHub só com permissão <code>gist</code>.</p>
+      <div class="field">
+        <label for="gh-token">Token GitHub (escopo gist)</label>
+        <input id="gh-token" type="password" autocomplete="off" placeholder="ghp_… ou github_pat_…" />
+      </div>
+      <p class="note">Crie em <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Mentor%20Cloud" target="_blank" rel="noopener">github.com/settings/tokens</a> — marque só <strong>gist</strong>. No outro PC, cole o mesmo token.</p>
+      <p class="warn" id="sync-status"></p>
+      <div class="row-actions">
+        <button class="btn primary" id="save-gh">Ativar sincronização</button>
+      </div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0" />
+      <p class="note">API de LLM é opcional e, no GitHub Pages, costuma ser bloqueada por CORS. O motor local já cobre o currículo.</p>
+      <div class="field">
+        <label for="llm-provider">Provedor (opcional)</label>
+        <select id="llm-provider">
+          <option value="openai">OpenAI</option>
+          <option value="anthropic">Anthropic</option>
+          <option value="gemini">Google Gemini</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="llm-model">Modelo (opcional)</label>
+        <input id="llm-model" placeholder="ex.: gpt-4o-mini" />
+      </div>
+      <div class="field">
+        <label for="llm-key">Chave de API (opcional)</label>
+        <input id="llm-key" type="password" autocomplete="off" placeholder="Nunca uma access key da AWS" />
+      </div>
+      <div class="row-actions">
+        <button class="btn" id="btn-export">Baixar backup</button>
+        <button class="btn" id="btn-reset">Zerar progresso</button>
+        <button class="btn" id="close-settings">Fechar</button>
+        <button class="btn" id="save-llm">Salvar API</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/markdown.js"></script>
+  <script src="js/content-data.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

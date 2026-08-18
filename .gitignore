@@ -1,0 +1,10 @@
+data/*.db
+data/*.db-wal
+data/*.db-shm
+__pycache__/
+*.pyc
+.venv/
+exports/
+.env
+.idea/
+.vscode/
